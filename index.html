@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Music Player</title>
+</head>
+
+<body>
+    <div id="heading">
+        <div style="text-align: right;">
+            <label class="switch">
+                <input id="theme_toggle" type="checkbox">
+                <span class="slider round">
+                    <span class="switch-label">Dark</span>
+                </span>
+            </label>
+        </div>
+        <h1 style="text-align: center;">Music Player</h1>
+    </div>
+    <div class="container">
+        <div class="songs-container">
+            <div style="margin-top: 10px;" class="filter-songs-container">
+                <span>Filter by Genre:</span>
+                <select id="genre_select" class="genre-dropdown" name="genre" onchange="handleGenreChange()">
+                    <option selected value="All">
+                        All genre
+                    </option>
+                    <option value="Rock">
+                        Rock
+                    </option>
+                    <option value="Pop">
+                        Pop
+                    </option>
+                    <option value="Hiphop">
+                        HipHop
+                    </option>
+                </select>
+            </div>
+            <h2>All Songs</h2>
+            <div id="songs_list" class="songs-list">
+                <!-- <div class="chip">
+                    Wonderful-Oasis
+                </div> -->
+            </div>
+        </div>
+        <div class="player-container">
+            <div class="thumbnail-container">
+                <div class="image-container">
+                    <img id="album_cover" alt="album-cover">
+                </div>
+                <h3 id="song_name" class="song-name">Select Song</h3 class="song-name">
+                <span id="artist">To Play</span>
+            </div>
+            <div class="audio-container">
+                <audio id="audio_player" controls>
+                    <source id="audio_source" src="" type="audio/mp3">
+                </audio>
+            </div>
+            <div class="next_prev-container">
+                <button class="player-buttons" onclick="handlePrevious()">prev</button>
+                <button class="player-buttons" onclick="handleNext()">next</button>
+            </div>
+            <div style="text-align: center;" class="add_playlist_btn_container">
+                <button class="player-buttons" onclick="addToPlaylist()">Add to Playlist</button>
+            </div>
+        </div>
+        <div class="playlist-container">
+            <div class="create-container">
+                <input id="playlist_input" style="height: 100%;" placeholder="Enter playlist name" type="text">
+                <button class="player-buttons" onclick="createPlaylist()">Create Playlist</button>
+            </div>
+            <div class="playlist-list-conatiner">
+                <h4 style="margin-bottom: 10px;">Current Playlist</h4>
+                <div id="current_playlist" class="playlists">
+                    <!-- <div class="chip">
+                        Locked Away
+                    </div> -->
+                </div>
+                <h4 style="margin-bottom: 10px;">All Playlist</h4>
+                <div id="playlist_cont" class="playlists">
+                    <!-- <div class="chip">
+                        My Playlist
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+
+</html>
